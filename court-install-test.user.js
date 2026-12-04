@@ -1,9 +1,11 @@
 // ==UserScript==
 // @name         Court Install Test
 // @namespace    urn:kumamoto-court:install-test
-// @version      1.0.0
-// @description  Local display test only. No reservation access or data collection.
-// @match        https://example.com/*
+// @version      1.1.0
+// @description  Installation test only
+// @match        https://matsu-lab-ai.github.io/court-install-test/*
+// @updateURL    https://raw.githubusercontent.com/Matsu-Lab-ai/court-install-test/refs/heads/main/court-install-test.user.js
+// @downloadURL  https://raw.githubusercontent.com/Matsu-Lab-ai/court-install-test/refs/heads/main/court-install-test.user.js
 // @grant        none
 // @run-at       document-end
 // @noframes
@@ -13,16 +15,20 @@
   if (document.getElementById('court-install-test')) return;
   const panel = document.createElement('div');
   panel.id = 'court-install-test';
-  Object.assign(panel.style, {padding:'20px',margin:'16px auto',maxWidth:'420px',background:'#166443',color:'#fff',borderRadius:'12px',font:'16px system-ui,sans-serif',textAlign:'center',boxSizing:'border-box'});
-  const title = document.createElement('strong');
+  panel.style.cssText = 'padding:20px;margin:16px 0;background:#166443;color:white;border-radius:14px;text-align:center;';
+  const title = document.createElement('h2');
+  title.style.color = 'white';
   title.textContent = '🎾 インストール成功！';
   const detail = document.createElement('p');
-  detail.textContent = '導入確認専用 v1.0.0（予約サイトへのアクセスなし）';
+  detail.textContent = '導入確認専用 Ver.1.1.0';
   const button = document.createElement('button');
-  button.type = 'button';
   button.textContent = '動作確認';
-  Object.assign(button.style, {padding:'10px 16px',border:'0',borderRadius:'8px',background:'#fff',color:'#166443',font:'inherit'});
-  button.addEventListener('click', () => { button.textContent = '✓ 動作確認完了'; });
+  button.style.cssText = 'padding:12px 20px;border:0;border-radius:8px;background:white;color:#166443;font-size:16px;';
+  button.onclick = () => {
+    button.textContent = '✓ 動作確認完了';
+  };
   panel.append(title, detail, button);
-  document.body.prepend(panel);
+  const target = document.getElementById('test');
+  if (target) target.append(panel);
+  else document.body.prepend(panel);
 })();
